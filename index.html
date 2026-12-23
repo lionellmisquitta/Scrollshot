@@ -1,134 +1,387 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scrollshot • Long screenshots</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Capture a long page in your browser. Join overlapping screenshots locally, review each seam and export PNG files.">
+<meta property="og:title" content="Scrollshot | Scrolling screenshots">
+<meta property="og:description" content="One long screenshot from a scrolling tab or window. Processed on your device.">
+<meta property="og:image" content="https://lionellmisquitta.github.io/Scrollshot/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23106554'/%3E%3Cpath d='M16 6v19m-8-8 8 8 8-8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><title>Scrollshot • Long screenshots</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#1c302e;background:#f7f8f5;font:15px/1.5 "Segoe UI",Arial,sans-serif}header,main,footer{width:min(1170px,94%);margin:auto}header,footer,.bar,.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:86px}.brand{font-size:23px;font-weight:700;letter-spacing:-1px}.brand svg{background:#106554;border-radius:11px;padding:7px;color:white}small,footer,p{color:#596e69}main{display:grid;grid-template-columns:316px 1fr;min-height:610px;background:white;border:1px solid #dce4df;border-radius:20px;overflow:hidden;box-shadow:0 10px 35px #21372c07}aside{padding:30px 24px;border-right:1px solid #dce4df}h1{font-size:26px;letter-spacing:-1px;margin:0}p{margin:6px 0 24px;font-size:14px}button,select{font:600 14px inherit;font-family:inherit;font-size:14px;font-weight:600;color:inherit;background:white;border:1px solid #d1dbd7;border-radius:9px;padding:11px 15px;cursor:pointer}button:hover{background:#edf5f0}button:disabled{opacity:.45;cursor:default}aside button,select{width:100%;margin:5px 0}.primary{background:#106554;color:white;border-color:transparent}.primary:hover{background:#084b40}.danger{background:#ae392e;color:white}.danger:hover{background:#90251f}label,b{font-size:14px}select{margin-bottom:11px}hr{border:none;border-top:1px solid #e2e8e4;margin:24px 0}ol{padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding-left:35px;margin-bottom:18px;font-size:14px;color:#51635e}li:before{content:counter(n);position:absolute;left:0;background:#eaf3ee;color:#106554;text-align:center;width:24px;line-height:24px;border-radius:50%;font-weight:600}section{min-width:0;display:flex;flex-direction:column}.bar{padding:16px 22px;min-height:68px}.pill{font-size:13px;background:#e7f4ed;color:#106554;font-weight:600;border-radius:20px;padding:5px 12px}#stage{position:relative;flex:1;background:radial-gradient(#cfdad5 .85px,transparent 1px) 0 0/16px 16px,#f1f5f2;border-block:1px solid #dde5e1;min-height:390px}#view{position:absolute;inset:0;overflow:auto;padding:20px;text-align:center}#placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center}h2{font-size:19px;letter-spacing:-.4px;margin:18px 0 0}#paper{position:relative;display:inline-block;vertical-align:top;box-shadow:0 6px 20px #16372c21;touch-action:none}canvas{display:block;width:100%}#box{position:absolute;border:2px solid #00edb1;box-shadow:0 0 0 200vw #0a211b80;pointer-events:none}#paper{overflow:hidden}footer{font-size:13px;padding:18px 0}#info{font-size:14px;max-width:560px}#tools button{padding:7px 10px;font-size:13px}#warning{background:#fff1d7;padding:10px 16px;color:#804411;font-size:14px}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}aside{padding:18px}ol,hr,aside>b{display:none}header{height:68px}}
-.auto{display:block;background:#106554;color:white;padding:12px 6px;text-align:center;border-radius:9px;font-weight:600;text-decoration:none;font-size:14px;margin-bottom:10px}summary{font-size:14px;cursor:pointer}details p{margin:10px 0}#start{background:#fff;color:#106554;border-color:#106554}</style>
+*{box-sizing:border-box}body{margin:0;color:#1c302e;background:#f7f8f5;font:15px/1.5 "Segoe UI",Arial,sans-serif}header,main,footer{width:min(1170px,94%);margin:auto}header,footer,.bar,.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:86px}.brand{font-size:23px;font-weight:700;letter-spacing:-1px}.brand svg{background:#106554;border-radius:11px;padding:7px;color:white}small,footer,p{color:#596e69}main{display:grid;grid-template-columns:316px 1fr;min-height:610px;background:white;border:1px solid #dce4df;border-radius:20px;overflow:hidden;box-shadow:0 10px 35px #21372c07}aside{padding:30px 24px;border-right:1px solid #dce4df}h1{font-size:26px;letter-spacing:-1px;margin:0}p{margin:6px 0 24px;font-size:14px}button,select{font-family:inherit;font-size:14px;font-weight:600;color:inherit;background:white;border:1px solid #d1dbd7;border-radius:9px;padding:11px 15px;cursor:pointer}button:hover{background:#edf5f0}button:disabled{opacity:.45;cursor:default}aside button,select{width:100%;margin:5px 0}.primary{background:#106554;color:white;border-color:transparent}.primary:hover{background:#084b40}.danger{background:#ae392e;color:white}.danger:hover{background:#90251f}label,b{font-size:14px}select{margin-bottom:11px}hr{border:none;border-top:1px solid #e2e8e4;margin:24px 0}ol{padding:0;list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding-left:35px;margin-bottom:18px;font-size:14px;color:#51635e}li:before{content:counter(n);position:absolute;left:0;background:#eaf3ee;color:#106554;text-align:center;width:24px;line-height:24px;border-radius:50%;font-weight:600}section{min-width:0;display:flex;flex-direction:column}.bar{padding:16px 22px;min-height:68px}.pill{font-size:13px;background:#e7f4ed;color:#106554;font-weight:600;border-radius:20px;padding:5px 12px}#stage{position:relative;flex:1;background:radial-gradient(#cfdad5 .85px,transparent 1px) 0 0/16px 16px,#f1f5f2;border-block:1px solid #dde5e1;min-height:390px}#view{position:absolute;inset:0;overflow:auto;padding:20px;text-align:center}#placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center}h2{font-size:19px;letter-spacing:-.4px;margin:18px 0 0}#paper{position:relative;display:inline-block;vertical-align:top;box-shadow:0 6px 20px #16372c21;touch-action:none}canvas{display:block;width:100%}#box{position:absolute;border:2px solid #00edb1;box-shadow:0 0 0 200vw #0a211b80;pointer-events:none}#paper{overflow:hidden}footer{font-size:13px;padding:18px 0}#info{font-size:14px;max-width:560px}#tools button{padding:7px 10px;font-size:13px}#warning{background:#fff1d7;padding:10px 16px;color:#804411;font-size:14px}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}aside{padding:18px}ol,hr,aside>b{display:none}header{height:68px}}
+.auto{display:block;background:#106554;color:white;padding:12px 6px;text-align:center;border-radius:9px;font-weight:600;text-decoration:none;font-size:14px;margin-bottom:10px}summary{font-size:14px;cursor:pointer}details p{margin:10px 0}#start{background:#fff;color:#106554;border-color:#106554}
+#paper{touch-action:auto;overflow:visible}#paper.selecting{touch-action:none;cursor:crosshair;overflow:hidden}
+#box{box-shadow:0 0 0 100vmax #0a211b88}
+#view{text-align:left}#paper{display:block;margin:auto}
+#paper button{position:absolute;left:-19px;height:16px;width:17px;padding:0;border:0;background:transparent}
+#paper button:after{content:"";display:block;height:3px;background:#10735d}
+#guideLine{position:absolute;left:0;right:0;border-top:2px dashed #d36929;pointer-events:none}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0}
+input[type=number]{width:100%;border:1px solid #becbc6;border-radius:6px;padding:6px;font:inherit}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;font-size:14px}
+#tools{gap:5px}#tools button{padding:7px}#info{overflow-wrap:anywhere}
+#warning{max-height:132px;overflow:auto}#pages{width:auto;margin:0}
+aside{padding:20px}aside p{margin:6px 0 14px}aside hr{margin:15px 0}
+@media(max-width:760px){aside ol{display:block}#stage{min-height:500px}}
+</style>
 <header><div class=brand><svg width=38 height=38 viewBox="0 0 24 24" stroke=currentColor stroke-width=2 fill=none stroke-linecap=round><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M12 6v12m-4-4 4 4 4-4"/></svg>Scrollshot</div><small>Local processing &nbsp; • &nbsp; No uploads</small></header>
-<main><aside><h1>Scrolling capture</h1><p>Turn a long page into one PNG.</p>
-<div id=setup><a class="auto" href="Scrollshot-Windows.ps1" download>Download Windows auto-scroll</a>
-<details><summary>How to run the helper</summary><p>Save once. Right-click Scrollshot-Windows.ps1 and select Run with PowerShell (under Show more options on Windows 11). Click OK, then switch to your target and point to the scrolling pane within 7 seconds. Leave the pointer still. The helper scrolls up, then down, and opens a local preview. Press Esc to stop.</p><p>Use an unobstructed window on one monitor. Avoid controls where scrolling changes values. If your company blocks scripts, use manual capture below.</p></details><hr><b>Manual capture</b><br><label for=delay>Start delay</label><select id=delay><option value=5>5 seconds</option><option value=10>10 seconds</option><option value=2>2 seconds</option></select>
-<button class=primary id=start>Choose screen or window</button><button id=demo>Try a sample capture</button></div>
-<div id=live hidden><button class=danger id=stop>Finish capture</button><button id=pause>Pause</button></div>
-<div id=done hidden><button class=primary id=save>Save PNG</button><button id=copy>Copy image</button><button id=reset>New capture</button></div>
-<hr><b>How to capture manually</b><ol><li>Open your page at the top. Choose a tab, window or entire screen.</li><li>Switch to the target before the timer ends. Wait one more second, then scroll down slowly.</li><li>Pause at the bottom for a second. Click <strong>Stop sharing</strong> in the browser, then return here.</li></ol><small>For a form like Darwinbox, share just its tab. Keep the window size and zoom unchanged.</small></aside>
-<section><div class=bar><span class=pill id=status role=status>Ready</span><div class=row id=tools hidden><button id=crop>Crop</button><button id=undo hidden>Restore</button><button id=zoom>Fit page</button></div></div><div id=warning hidden></div>
+<main><aside><h1>Scrolling capture</h1><p>Join scrolling content into a long screenshot.</p>
+<div id=setup>
+<label for=delay>Start delay</label><select id=delay><option value=5>5 seconds</option><option value=10>10 seconds</option><option value=2>2 seconds</option></select>
+<label><input type=checkbox id=sound checked> Sound cues</label>
+<button class=primary id=start>Choose tab or window</button><button id=demo>Try a sample capture</button>
+<small id=compat></small>
+<hr><b>How to capture</b><ol><li>Start at the top. Share just the tab to exclude the address bar and other tabs.</li><li>Wait for the high tone. Scroll down slowly with the wheel. Avoid Page Down and Space.</li><li>Low tone? Scroll back a little to recover overlap. Two tones mean capture ended.</li><li>Pause at the bottom for a second, then click Stop sharing.</li></ol>
+<details><summary>Windows auto-scroll (beta)</summary><p>Optional unsigned PowerShell script for desktop windows. Use only where your IT policy allows it. It sends wheel input and opens a one-time preview on localhost.</p>
+<a class=auto href="Scrollshot-Windows.ps1" download>Download Windows helper</a>
+<p>Right-click the saved file and select Run with PowerShell. Choose where to start. Switch windows within seven seconds and park the pointer on an empty margin inside the scrolling pane. Move it to stop. Keep other windows and notifications out of view. If blocked, use manual capture.</p></details>
+</div>
+<div id=live hidden><button class=danger id=stop>Finish capture</button><button id=pause>Pause</button><p>High tone means ready. Low tone means overlap is unclear. Scroll back slowly. Two notes mean finished.</p></div>
+<div id=done hidden>
+<button class=primary id=save>Save PNG</button><button id=copy>Copy image</button>
+<div id=multi hidden><button id=zip>Save all as ZIP</button><small>Each part is a separate PNG. Trimming applies to the selected part.</small></div>
+<details id=trim><summary>Trim edges in pixels</summary>
+<div id=options><label>Top<input type=number id="Top" step=1 value=0 min=0></label><label>Bottom<input type=number id="Bottom" step=1 value=0 min=0></label><label>Left<input type=number id="Left" step=1 value=0 min=0></label><label>Right<input type=number id="Right" step=1 value=0 min=0></label></div><button id=apply>Apply trim</button></details>
+<button id=scrollbar>Trim right scrollbar · 16 px</button><button id=undo disabled>Restore original</button>
+<div id=review><hr><b>Review joins</b><div class=row><button style="width:46%" id=back>Previous</button><button style="width:46%" id=next>Next</button></div><small id=counter></small></div>
+<button id=reset>New capture</button></div>
+<small id=localTip hidden>Local preview. Save before closing. Review the joins and trim any private window details.</small>
+</aside>
+<section><div class=bar><span class=pill id=status role=status>Ready</span><div class=row id=tools hidden><select aria-label="Image part" id=pages hidden></select><button id=crop>Crop</button><button id=zoom>Actual size</button></div></div><div id=warning role=alert hidden></div>
 <div id=stage><div id=placeholder>
 <svg width=220 height=218 viewBox="0 0 220 218" fill=none>
 <rect x=40 y=7 width=140 height=204 rx=10 fill="white" stroke="#bbcec6"/>
-<path d="M56 27h55m-55 12h105M56 138h105m-105 12h74m-74 37h96" stroke="#dbe5df" stroke-width=6 stroke-linecap=round/>
+<path d="M56 27h55m-55 12h105M56 138h105m-105 12h74m-74 37h96" stroke="#dbe5df" stroke-width=6 stroke-linecap=round />
 <rect x=54 y=56 width=112 height=64 rx=5 fill="#d8ede4"/><circle cx=137 cy=74 r=9 fill="#edaf5b"/><path d="M54 111l38-35 28 25 18-12 28 23v8H54Z" fill="#73b19d"/>
 <rect x=18 y=49 width=184 height=112 rx=9 stroke="#106554" stroke-width=2 stroke-dasharray="6 5" fill="#107653" fill-opacity=".05"/>
-<circle cx=180 cy=160 r=22 fill="#106554"/><path d="M180 149v21m-8-8 8 8 8-8" stroke="white" stroke-width=2.5 stroke-linecap=round stroke-linejoin=round/></svg>
+<circle cx=180 cy=160 r=22 fill="#106554"/><path d="M180 149v21m-8-8 8 8 8-8" stroke="white" stroke-width=2.5 stroke-linecap=round stroke-linejoin=round /></svg>
 <h2>Your screenshot will appear here</h2><p>Overlapping sections are joined automatically.</p></div>
-<div id=view hidden><div id=paper><canvas id=out></canvas><div id=box hidden></div></div></div></div>
+<div id=view hidden><div id=paper><canvas id=out></canvas><div id=ticks></div><div id=guideLine hidden></div><div id=box hidden></div></div></div></div>
 <div class=bar><span id=info>Waiting for a source</span><small id=size>PNG</small></div></section></main>
-<footer><span>Scrollshot &nbsp; / &nbsp; Windows · Chrome & Edge</span><span>Hide notifications before sharing an entire screen.</span></footer>
+<footer><span>Scrollshot &nbsp; / &nbsp; Desktop · Chrome &amp; Edge</span><span>Hide notifications before sharing an entire screen.</span></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),show=(id,v)=>$(id).hidden=!v,msg=s=>$('info').textContent=s,warn=s=>{show('warning',!!s);$('warning').textContent=s};
 const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),ctx=c=>c.getContext('2d',{willReadFrequently:true});
-let W,H,last,prev,parts=[],lengthY,stream,reader,timer,active=false,paused=false,fit=false,miss=0,original,cut,session=0,drag,selection,sample=false;
 const out=$('out'),paper=$('paper'),view=$('view');
-function layout(){if(view.hidden)return;paper.style.width=Math.min(view.clientWidth-42,fit?(view.clientHeight-44)*out.width/out.height:out.width)+'px';$('zoom').textContent=fit?'Fit width':'Fit page';$('size').textContent=out.width+' × '+out.height+' px'}
-window.onresize=layout;
-function display(){show('placeholder',false);show('view',true);layout()}
+const local=!!document.querySelector('meta[name=local-preview]');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let W,H,last,prev,tail,step,miss,parts=[],lengthY=0,sections=[],page=0;
+let stream,reader,timer,active=false,paused=false,sample=false,session=0;
+let actual=false,cropping=false,drag,selection,busy=false,audio,uncertain=false,tooLong=false;
+let limit=32000,budget=120000000;
+const unsaved=()=>active||sections.some(s=>!s.saved);
+addEventListener('beforeunload',e=>{if(unsaved()){e.preventDefault();e.returnValue=''}});
+function status(t){$('status').textContent=t;document.title=t+' | Scrollshot'}
+function tone(hz,offset=0){
+ if(!audio||sample||local||!$('sound').checked)return;
+ const osc=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime+offset;
+ osc.frequency.value=hz;gain.gain.setValueAtTime(.07,at);gain.gain.exponentialRampToValueAtTime(.001,at+.22);
+ osc.connect(gain).connect(audio.destination);osc.start(at);osc.stop(at+.24)
+}
+// Compare luminance at the source height so a one-pixel scroll remains measurable.
+const stride=144;
 function signature(c){
- const t=canvas(144,H),g=ctx(t);g.drawImage(c,0,0,144,H);
- const rgba=g.getImageData(0,0,144,H).data,a=new Uint8Array(144*H);
- for(let i=0;i<a.length;i++)a[i]=(rgba[i*4]*2+rgba[i*4+1]*5+rgba[i*4+2])>>3;
+ const t=canvas(stride,c.height),g=ctx(t);g.drawImage(c,0,0,stride,c.height);
+ const rgba=g.getImageData(0,0,stride,c.height).data,a=new Uint8Array(stride*c.height);
+ for(let i=0;i<a.length;i++)a[i]=(rgba[i*4]*2+rgba[i*4+1]*5+rgba[i*4+2])>>2;
  return a
 }
-// Compare only pixels that changed at their screen position, excluding fixed chrome.
-function shift(a,b){
- let pts=[],rows=0;
- for(let y=Math.floor(H*.22);y<H*.79;y+=Math.max(1,Math.floor(H/125))){
- let n=0;for(let x=5+(y%3);x<139;x+=3){let i=y*144+x;if(Math.abs(a[i]-b[i])>16){pts.push(i);n++}}if(n)rows++}
- if(rows<4||pts.length<14)return 0;
- let best=0,score=0,second=0;
- const scores=[];
- for(let d=1;d<=Math.floor(H*.55);d++){
- let hits=0,count=0,step=Math.ceil(pts.length/650);
- for(let j=0;j<pts.length;j+=step){let i=pts[j],k=i+d*144;if(k>=a.length*.82)break;
- count++;if(Math.abs(b[i]-a[k])<10)hits++}
- let s=count>=Math.max(10,pts.length/step*.27)?hits/count:0;
- scores[d]=s;if(s>score){score=s;best=d}}
- if(score<.76)return -1;
- // Recheck near ties against the whole overlap, including unchanged text.
- let winner=0,min=Infinity,runner=Infinity;
- for(let d=1;d<scores.length;d++){
- if(scores[d]<score-.08)continue;
- let err=0,total=0;
- for(let y=Math.floor(H*.20);y<H*.81-d;y+=2){
- for(let x=4;x<140;x++){
- let i=y*144+x,k=i+d*144;
- if(a[i]===b[i]&&a[k]===b[k]&&a[i]===a[k])continue;
- err+=Math.min(60,Math.abs(b[i]-a[k]));total++
- }}
- let cost=err/Math.max(1,total)+2*(1-scores[d]);
- if(cost<min){runner=min;min=cost;winner=d}else runner=Math.min(runner,cost)
+function match(a,b,h,prior,checkReverse=true){
+ const points=[],changed=new Uint16Array(h);
+ let top=h,end=0;
+ // Skip the outside edges where the scrollbar and window borders move independently.
+ for(let y=0;y<h;y++){
+  let start=y*stride;
+  for(let x=4;x<stride-5;x+=2){
+   let i=start+x;
+   if(Math.abs(a[i]-b[i])>=3){changed[y]++;points.push(i)}
+  }
+  if(changed[y]>=2){top=Math.min(top,y);end=y+1}
  }
- return min<9&&runner-min>.003?winner:-1
-}
-function frame(c){
- if(!last){W=c.width;H=c.height;cut=Math.floor(H*.56);lengthY=0;last=c;prev=signature(c);out.width=W;out.height=H;ctx(out).drawImage(c,0,0);display();msg('First frame captured. Scroll slowly down.');return}
- if(c.width!==W||c.height!==H){warn('Source resized. Capture ended at the previous frame.');finish();return}
- const a=signature(c),d=shift(prev,a);
- if(d<=0){if(d<0&&++miss>5)warn('Overlap unclear. Scroll back toward the last matched position, then move down slowly. Check the result for gaps.');return}
- if(lengthY+H+d>Math.min(32000,Math.floor(55000000/W))){warn('Image size limit reached. Save this section and start another capture.');finish();return}
- if(miss>5)warn('Matching resumed. Review the joins before saving.');miss=0;
- // Hold back the bottom section so a fixed footer appears only once.
- let seam=Math.max(cut,Math.floor((H+d)/2)),from=parts.length?parts.at(-1).next:0;
- let piece=canvas(W,seam-from);ctx(piece).drawImage(last,0,-from);parts.push({piece,next:seam-d});
- lengthY+=d;prev=a;last=c;ctx(out).drawImage(c,0,0);$('size').textContent=W+' × '+(H+lengthY)+' px';msg(parts.length+' joins · Showing latest frame')
+ const span=end-top;
+ if(span<10||points.length<14)return null;
+ const scores=[],jump=Math.max(1,Math.ceil(points.length/1000));
+ let peak=0;
+ // Compare both directions. Exclude stationary edges from the overlap and
+ // cap individual errors so an animated patch cannot dominate a full frame.
+ for(let d=1;d<=span*.91;d++){
+  const dy=d*stride,start=top*stride,stop=end*stride;
+  let n=0,good=0;
+  for(let j=0;j<points.length;j+=jump){
+   const i=points[j];if(i<start||i>=stop)continue;
+   if(i+dy<stop){n++;if(Math.abs(b[i]-a[i+dy])<3)good++}
+   if(i-dy>=start){n++;if(Math.abs(a[i]-b[i-dy])<3)good++}
+  }
+  if(n<Math.max(22,.15*points.length/jump))continue;
+  const score=good/n;
+  if(score>=.62){scores.push([d,score]);peak=Math.max(peak,score)}
+ }
+ if(peak<.70)return {lost:true};
+ let ranked=[];
+ for(const [d,score] of scores){
+  if(score<peak-.06)continue;
+  let cells=0,bad=0,delta=d*stride;
+  for(let y=top;y<end-d;y+=Math.max(1,Math.floor(span/300))){
+   if(!changed[y]&&!changed[y+d])continue;
+   for(let x=4;x<stride-5;x++){
+    let i=y*stride+x,k=i+delta;
+    if(a[i]===b[i]&&a[k]===b[k])continue;
+    let diff=Math.abs(b[i]-a[k]);
+    cells++;if(diff>=3)bad+=Math.min(1,diff/8)
+   }
+  }
+  if(cells)ranked.push({d,cost:bad/cells+.3*(1-score)})
+ }
+ ranked.sort((u,v)=>u.cost-v.cost);
+ if(!ranked.length||ranked[0].cost>.32)return {lost:true};
+ const ties=ranked.filter(q=>q.cost<=ranked[0].cost+.0001);
+ if(ties.length>1&&prior)ties.sort((u,v)=>Math.abs(u.d-prior)-Math.abs(v.d-prior));
+ if(checkReverse&&ties[0].cost>.0001){
+  const reverse=match(b,a,h,0,false);
+  if(reverse&&!reverse.lost&&reverse.cost+.0001<ties[0].cost)return {lost:true}
+ }
+ const d=ties[0].d;
+ // Prefer a seam below central floating controls. Stay inside the moving overlap.
+ let seam=Math.round(top+Math.max(span*.71,(span+d)/2));
+ // A stationary button may hide text in the center. Find a band of d rows
+ // with few fixed, high-contrast pixels and avoid repeating them at every join.
+ if(checkReverse&&span-d>20){
+  const fixed=new Uint32Array(end+1);
+  for(let y=top;y<end;y++){
+   let count=0;
+   for(let x=4;x<stride-5;x+=2){
+    const k=y*stride+x;
+    if(a[k]!==b[k])continue;
+    if((y>=top+d&&Math.abs(b[k-d*stride]-a[k])>18)||
+       (y+d<end&&Math.abs(a[k+d*stride]-b[k])>18))count++
+   }
+   fixed[y+1]=fixed[y]+(count>=3?count:0)
+  }
+  let low=Infinity,choice=seam;
+  for(let y=top+d+1;y<end;y++){
+   const cost=fixed[y]-fixed[y-d]+Math.abs(y-seam)*.04;
+   if(cost<low){low=cost;choice=y}
+  }
+  seam=choice
+ }
+ return {d,seam:Math.min(end-1,seam),top,end,cost:ties[0].cost,ambiguous:ties.length>1}
 }
 function begin(isSample){
- session++;sample=isSample;active=true;paused=false;miss=0;parts=[];last=prev=original=null;fit=false;warn('');show('setup',false);show('live',true);$('pause').textContent='Pause';$('status').textContent='Capturing';msg('Waiting for the first frame…')
+ session++;sample=isSample;active=true;paused=false;miss=step=tail=lengthY=0;
+ parts=[];sections=[];last=prev=null;actual=uncertain=tooLong=false;page=0;warn('');
+ show('setup',false);show('live',!local);$('pause').textContent='Pause';status('Capturing');msg('Waiting for the first frame…')
+}
+function strip(source,from,to){
+ if(to<=from)return;
+ const c=canvas(W,to-from);ctx(c).drawImage(source,0,-from);parts.push({c,y:lengthY+from})
+}
+function frame(c){
+ if(!active)return;
+ if(!last){
+  W=c.width;H=c.height;
+  if(W*H>budget||W>32000||H>32000){warn('Source too large. Share a smaller tab.');finish();return}
+  last=c;prev=signature(c);out.width=W;out.height=H;ctx(out).drawImage(c,0,0);display();
+  status('Capturing');msg('First frame captured. Scroll down slowly.');tone(880);return
+ }
+ if(c.width!==W||c.height!==H){warn('The source resized. Saved up to the last matched frame.');finish();return}
+ const a=signature(c),m=match(prev,a,H,step);
+ if(!m){
+  if(miss&&a.every((v,i)=>Math.abs(v-prev[i])<3)){
+   miss=0;status('Capturing');tone(880);warn('Back at the previous frame. Scroll down slowly.')
+  }
+  if(!sample&&!local&&step&&!miss&&a.every(v=>Math.abs(v-a[0])<3)){
+   miss=1;uncertain=true;warn('Blank region. Return to the last visible text if matching stops.');tone(220);status('Blank region')
+  }
+  return
+ }
+ if(m.lost){
+  if(++miss===1){uncertain=true;tone(220);status('Overlap lost');warn(local?'Overlap lost. Check for missing content.':'Overlap unclear. Scroll back slowly until the high tone.')}
+  return
+ }
+ if((lengthY+H+m.d)*W>budget){tooLong=true;warn('Memory limit reached. Partial capture. Continue from the last visible line.');finish();return}
+ if(miss>=1){tone(880);warn('Matching resumed. Review for missing lines.');status('Capturing')}
+ miss=0;
+ if(m.ambiguous){uncertain=true;warn('Repeating rows detected. Check the joins for missing or duplicate rows.')}
+ if(local)window.suggestedTop=Math.min(window.suggestedTop??H,m.top);
+ const seam=Math.max(tail,m.seam);
+ strip(last,tail,seam);tail=seam-m.d;lengthY+=m.d;step=m.d;prev=a;last=c;
+ ctx(out).drawImage(c,0,0);$('size').textContent=W+' × '+(H+lengthY)+' px';msg(parts.length+' joins · Latest frame')
 }
 function finish(){
- if(!active)return;active=false;session++;clearInterval(timer);reader?.cancel().catch(()=>{});reader=null;stream?.getTracks().forEach(t=>t.stop());stream=null;show('live',false);
- if(!last){idle();msg('No frames captured. Try again and wait for the countdown.');return}
- if(!parts.length&&!$('warning').textContent)warn('Only one frame matched. Try scrolling more slowly or sharing just the tab.');
- out.width=W;out.height=H+lengthY;let g=ctx(out),y=0;
- for(let {piece} of parts){g.drawImage(piece,0,y);y+=piece.height}
- g.drawImage(last,0,(parts.at(-1)?.next||0),W,H-(parts.at(-1)?.next||0),0,y,W,H-(parts.at(-1)?.next||0));
- $('status').textContent=sample?'Sample complete':'Capture complete';msg(parts.length+' joins · Review before saving');parts=[];last=prev=null;show('done',true);show('tools',true);display();view.scrollTop=0
+ if(!active)return;active=false;session++;clearInterval(timer);reader?.cancel().catch(()=>{});reader=null;
+ stream?.getTracks().forEach(t=>t.stop());stream=null;show('live',false);tone(660);tone(440,.2);
+ if(!last){idle();msg('No frames captured. Wait for the start tone.');return}
+ if(!parts.length&&!$('warning').textContent)warn('Only one frame matched. Share the tab and scroll slowly.');
+ if(miss>0&&!$('warning').textContent)warn('Last movement could not be matched. Check the bottom of this image.');
+ strip(last,tail,H);last=prev=null;
+ // Keep independent strips. Materialize only the selected output part.
+ const cap=Math.max(1,Math.min(limit,Math.floor(32000000/W)));
+ for(let y=0;y<lengthY+H;y+=cap){
+  const h=Math.min(cap,lengthY+H-y);
+  sections.push({y,h,saved:false,rect:[0,0,W,h]})
+ }
+ $('pages').replaceChildren(...sections.map((s,i)=>new Option('Part '+(i+1)+' of '+sections.length,i)));
+ show('multi',sections.length>1);show('pages',sections.length>1);show('done',true);show('tools',true);
+ status(sample?'Sample complete':tooLong||miss||uncertain?'Review partial capture':'Capture complete');render()
 }
-function idle(){show('setup',true);show('done',false);show('tools',false);show('view',false);show('placeholder',true);show('undo',false);original=null;out.width=out.height=1;$('status').textContent='Ready';$('size').textContent='PNG';msg('Waiting for a source')}
+function idle(){
+ parts=[];sections=[];last=prev=null;show('setup',!local);show('done',false);show('tools',false);show('view',false);show('placeholder',true);
+ out.width=out.height=1;status('Ready');$('size').textContent='PNG';msg('Waiting for a source')
+}
+function layout(){
+ if(view.hidden)return;
+ paper.style.width=(actual?out.width:Math.min(Math.max(1,view.clientWidth-42),out.width))+'px';
+ $('zoom').textContent=actual?'Fit width':'Actual size';$('size').textContent=out.width+' × '+out.height+' px'
+}
+window.onresize=layout;
+function display(){show('placeholder',false);show('view',true);layout()}
+function paint(i,c){
+ const s=sections[i],[x,t,w,h]=s.rect,top=s.y+t;
+ c.width=w;c.height=h;const g=ctx(c);
+ for(const piece of parts)if(piece.y<top+h&&piece.y+piece.c.height>top)g.drawImage(piece.c,-x,piece.y-top)
+}
+let joins=[],selected=-1;
+function go(i){
+ if(!joins.length)return;
+ selected=(i+joins.length)%joins.length;
+ const y=joins[selected]/out.height;
+ $('guideLine').style.top=y*100+'%';show('guideLine',true);
+ view.scrollTop=Math.max(0,y*paper.clientHeight-view.clientHeight/2+20);
+ $('counter').textContent='Join '+(selected+1)+' of '+joins.length+' · Row '+joins[selected];
+ clearTimeout(go.id);go.id=setTimeout(()=>show('guideLine',false),1100)
+}
+function render(){
+ cropMode(false);paint(page,out);display();view.scrollTop=view.scrollLeft=0;
+ let s=sections[page],[x,t,w,h]=s.rect;
+ $('undo').disabled=!x&&!t&&w===W&&h===s.h;
+ for(const k of ['Top','Bottom','Left','Right'])$(k).value=0;
+ joins=parts.map(p=>p.y-s.y-t).filter(y=>y>0&&y<h);selected=-1;
+ show('guideLine',false);show('review',!!joins.length);
+ $('ticks').replaceChildren(...joins.map((y,i)=>{
+  let b=document.createElement('button');b.title='Join '+(i+1);b.setAttribute('aria-label',b.title);b.style.top='calc('+100*y/h+'% - 8px)';b.onclick=()=>go(i);return b
+ }));
+ $('counter').textContent='Select a mark on the left to inspect a join.';
+ msg(joins.length+' joins · Review before saving')
+}
+$('next').onclick=()=>go(selected+1);$('back').onclick=()=>go(selected<0?joins.length-1:selected-1);
+$('pages').onchange=()=>{page=+$('pages').value;render()};
+$('zoom').onclick=()=>{actual=!actual;layout()};
+function cropMode(on){
+ cropping=on;drag=selection=null;show('box',false);paper.classList.toggle('selecting',on);
+ $('crop').textContent=on?'Cancel crop':'Crop';for(let id of ['save','copy','zip'])$(id).disabled=on;
+ if(on)msg('Drag to select. For long images use Trim edges. Esc cancels.')
+}
+function trim(l,t,r,b){
+ let s=sections[page],[x,y,w,h]=s.rect;
+ if(![l,t,r,b].every(n=>Number.isInteger(n)&&n>=0)||l+r>=w||t+b>=h){msg('Enter whole pixels and leave at least one pixel on each axis.');return}
+ s.rect=[x+l,y+t,w-l-r,h-t-b];s.saved=false;render()
+}
+$('apply').onclick=()=>trim(...['Left','Top','Right','Bottom'].map(k=>$(k).valueAsNumber));
+$('scrollbar').onclick=()=>trim(0,0,16,0);
+$('undo').onclick=()=>{let s=sections[page];s.rect=[0,0,W,s.h];s.saved=false;render()};
+$('crop').onclick=()=>{
+ if(!selection){cropMode(!cropping);return}
+ let [x,y,w,h]=selection;trim(x,y,out.width-x-w,out.height-y-h)
+};
+function point(e){let r=paper.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+paper.onpointerdown=e=>{if(!cropping)return;paper.setPointerCapture(e.pointerId);drag=point(e)};
+paper.onpointermove=e=>{
+ if(!drag)return;
+ let [a,b]=point(e),x=Math.min(a,drag[0]),y=Math.min(b,drag[1]),w=Math.abs(a-drag[0]),h=Math.abs(b-drag[1]);
+ if(w*out.width<2||h*out.height<2)return;
+ selection=[Math.floor(x*out.width),Math.floor(y*out.height),Math.floor(w*out.width),Math.floor(h*out.height)];
+ show('box',true);Object.assign($('box').style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});$('crop').textContent='Apply crop'
+};
+paper.onpointerup=paper.onpointercancel=()=>drag=null;
+window.onkeydown=e=>{if(e.key==='Escape'&&cropping){cropMode(false);msg('Crop cancelled.')}};
+$('reset').onclick=()=>{if(!unsaved()||confirm('Clear unsaved images and start again?')){cropMode(false);warn('');idle()}};
+const png=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Image encoding failed. Try trimming.')),'image/png'));
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function stamp(){
+ let d=new Date();return 'Scrollshot-'+new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19).replace('T','_').replaceAll(':','-')
+}
+// Store already compressed PNGs in a ZIP without external libraries.
+async function archive(base){
+ const chunks=[],directory=[],enc=new TextEncoder(),tmp=canvas(1,1);
+ const table=Array.from({length:256},(_,v)=>{for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0);return v});
+ let pos=0,dir=0;
+ for(let i=0;i<sections.length;i++){
+  msg('Encoding part '+(i+1)+' of '+sections.length);
+  paint(i,tmp);let blob=await png(tmp);tmp.width=1;
+  let crc=-1;for(const byte of new Uint8Array(await blob.arrayBuffer()))crc=(crc>>>8)^table[(crc^byte)&255];
+  const name=enc.encode(base+'-'+String(i+1).padStart(3,'0')+'.png');
+  const header=new DataView(new ArrayBuffer(30)),entry=new DataView(new ArrayBuffer(46));
+  header.setUint32(0,0x04034b50,true);header.setUint16(4,20,true);header.setUint16(12,33,true);header.setUint32(14,~crc,true);
+  header.setUint32(18,blob.size,true);header.setUint32(22,blob.size,true);header.setUint16(26,name.length,true);
+  entry.setUint32(0,0x02014b50,true);entry.setUint16(4,20,true);new Uint8Array(entry.buffer).set(new Uint8Array(header.buffer,4),6);entry.setUint32(42,pos,true);
+  chunks.push(header.buffer,name,blob);directory.push(entry.buffer,name);dir+=46+name.length;pos+=30+name.length+blob.size
+ }
+ let end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,sections.length,true);end.setUint16(10,sections.length,true);end.setUint32(12,dir,true);end.setUint32(16,pos,true);
+ return new Blob([...chunks,...directory,end.buffer],{type:'application/zip'})
+}
+for(const op of ['save','copy','zip'])$(op).onclick=async()=>{
+ if(busy)return;busy=true;
+ const btn=$(op),old=btn.textContent,base=stamp();
+ btn.textContent=op==='copy'?'Copying…':'Saving…';
+ for(const id of ['done','tools','paper'])$(id).inert=true;
+ try{
+  if(op==='copy'){await navigator.clipboard.write([new ClipboardItem({'image/png':png(out)})]);msg('Copied to clipboard.')}
+  else if(op==='save'){download(await png(out),base+(sections.length>1?'-part-'+(page+1):'')+'.png');sections[page].saved=true;msg('PNG download requested.')}
+  else{download(await archive(base),base+'.zip');sections.forEach(s=>s.saved=true);msg('ZIP download requested.')}
+ }catch(e){msg(op==='copy'?'Clipboard unavailable. Use Save PNG.':e.message)}
+ finally{busy=false;btn.textContent=old;for(const id of ['done','tools','paper'])$(id).inert=false}
+};
+const supported=!!navigator.mediaDevices?.getDisplayMedia;
+$('start').disabled=!supported;
+$('compat').textContent=supported?'For best results use desktop Chrome or Edge.':'Screen sharing unavailable. Open this page in desktop Chrome or Edge over HTTPS.';
 $('start').onclick=async()=>{
- if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaStreamTrackProcessor)return warn('Open the downloaded HTML directly in desktop Chrome or Edge. Screen capture may be disabled by policy.');
  $('start').disabled=$('demo').disabled=true;
  try{
- stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15,max:20}},audio:false,selfBrowserSurface:'exclude'});
- begin(false);let id=session,track=stream.getVideoTracks()[0];track.onended=()=>{if(session===id)finish()};
- let until=Date.now()+1000*Number($('delay').value),next=0;
- function countdown(){let n=Math.ceil((until-Date.now())/1000);$('status').textContent=n>0?'Starting in '+n+'s':'Capturing';if(n>0)msg('Switch to your target window now.');else clearInterval(timer)}
- timer=setInterval(countdown,150);countdown();
- const r=reader=new MediaStreamTrackProcessor({track}).readable.getReader();
- while(active&&session===id){let {value:f,done}=await r.read();if(done)break;
- try{if(session!==id||paused||Date.now()<until||Date.now()<next)continue;next=Date.now()+55;
- let c=canvas(f.displayWidth,f.displayHeight);ctx(c).drawImage(f,0,0);frame(c)}finally{f.close()}}
- if(session===id)finish()
- }catch(e){if(active)finish();else stream?.getTracks().forEach(t=>t.stop());warn(e.name==='NotAllowedError'?'Screen sharing was cancelled or blocked. Choose a source to retry.':'Capture interrupted. '+e.message)}
+  if($('sound').checked&&window.AudioContext){try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}}
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser',cursor:'never',frameRate:{ideal:15,max:20}},audio:false,selfBrowserSurface:'exclude'});
+  begin(false);const id=session,track=stream.getVideoTracks()[0];
+  track.onended=()=>{if(session===id)finish()};
+  let remaining=Number($('delay').value)*1000,then=performance.now(),next=0,latest;
+  function accept(f,w,h){
+   if(!active||session!==id||paused||performance.now()<next||!w||!h)return;
+   next=performance.now()+50;
+   if(remaining>0){
+    if(!latest||latest.width!==w||latest.height!==h)latest=canvas(w,h);
+    ctx(latest).drawImage(f,0,0);return
+   }
+   const c=canvas(w,h);ctx(c).drawImage(f,0,0);frame(c)
+  }
+  function tick(){
+   let now=performance.now();if(!paused)remaining=Math.max(0,remaining-(now-then));then=now;
+   if(paused){latest=null;return}
+   if(remaining){status('Starting in '+Math.ceil(remaining/1000)+'s');msg('Switch to the target now.')}
+   else{clearInterval(timer);if(latest){frame(latest);latest=null}else status('Waiting for video')}
+  }
+  timer=setInterval(tick,100);tick();
+  if(window.MediaStreamTrackProcessor){
+   try{reader=new MediaStreamTrackProcessor({track}).readable.getReader()}catch{reader=null}
+  }
+  if(reader){
+   const r=reader;
+   while(active&&session===id){
+    const {value:f,done}=await r.read();if(done)break;
+    try{accept(f,f.displayWidth,f.displayHeight)}finally{f.close()}
+   }
+  }else{
+   const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;
+   await v.play();while(active&&session===id){accept(v,v.videoWidth,v.videoHeight);await sleep(65)}
+   v.srcObject=null
+  }
+  if(session===id)finish()
+ }catch(e){if(active)finish();else stream?.getTracks().forEach(t=>t.stop());warn(e.name==='NotAllowedError'?'Screen sharing was cancelled or blocked.':'Capture interrupted. '+e.message)}
  finally{$('start').disabled=$('demo').disabled=false}
 };
-$('stop').onclick=finish;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';$('status').textContent=paused?'Paused':'Capturing'};
+$('stop').onclick=finish;
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';status(paused?'Paused':'Capturing')};
 $('demo').onclick=()=>{
  begin(true);let src=canvas(920,2000),g=ctx(src);g.fillStyle='#fffdf7';g.fillRect(0,0,920,2000);
  let cities=['Mumbai','Lisbon','Kyoto','London','Lima','Jaipur','Seoul','Hanoi','Oslo','Prague'];
  cities.forEach((city,i)=>{let y=i*200;g.fillStyle=['#c9e2d9','#ffd3ae','#d3dbf8'][i%3];g.fillRect(36,y+16,848,168);g.fillStyle='#183931';g.font='bold 18px Arial';g.fillText('FIELD NOTES    /    '+String(i+1).padStart(2,'0'),70,y+65);g.font='56px Georgia';g.fillText(city,70,y+136);for(let j=0;j<=i;j++)g.fillRect(800-j*17,y+50,9,84)});
  let y=0;timer=setInterval(()=>{if(paused)return;let c=canvas(920,600);ctx(c).drawImage(src,0,-y);frame(c);if(y===1400)finish();y+=100},190)
 };
-function cropMode(on){drag=selection=null;show('box',false);$('crop').textContent=on?'Cancel crop':'Crop';paper.style.cursor=on?'crosshair':'';$('save').disabled=$('copy').disabled=on;msg(on?'Drag over the area to keep.':'Review before saving.')}
-$('crop').onclick=()=>{if(!selection){cropMode(!paper.style.cursor);return}
- let {x,y,w,h}=selection;let tmp=canvas(w,h);ctx(tmp).drawImage(out,-x,-y);if(!original){original=canvas(out.width,out.height);ctx(original).drawImage(out,0,0)}out.width=w;out.height=h;ctx(out).drawImage(tmp,0,0);cropMode(false);show('undo',true);layout()};
-$('undo').onclick=()=>{out.width=original.width;out.height=original.height;ctx(out).drawImage(original,0,0);original=null;show('undo',false);cropMode(false);layout()};
-function point(e){let r=paper.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
-paper.onpointerdown=e=>{if(!paper.style.cursor)return;paper.setPointerCapture(e.pointerId);drag=point(e)};
-paper.onpointermove=e=>{if(!drag)return;let [a,b]=point(e),x=Math.min(a,drag[0]),y=Math.min(b,drag[1]),w=Math.abs(a-drag[0]),h=Math.abs(b-drag[1]);if(w*out.width<2||h*out.height<2)return;
- selection={x:Math.floor(x*out.width),y:Math.floor(y*out.height),w:Math.floor(w*out.width),h:Math.floor(h*out.height)};show('box',true);Object.assign($('box').style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});$('crop').textContent='Apply crop'};
-paper.onpointerup=paper.onpointercancel=()=>drag=null;
-$('zoom').onclick=()=>{fit=!fit;layout()};
-$('reset').onclick=()=>{if(confirm('Clear this screenshot and start again?')){cropMode(false);warn('');idle()}};
-const png=()=>new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(Error('Image too large')),'image/png'));
-$('save').onclick=async()=>{try{let a=document.createElement('a');a.href=URL.createObjectURL(await png());a.download='Scrollshot-'+Date.now()+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(e){warn(e.message)}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);msg('Copied to clipboard')}catch{msg('Clipboard unavailable. Use Save PNG instead.')}};
+// The Windows build substitutes its local image queue here.
 </script></html>
