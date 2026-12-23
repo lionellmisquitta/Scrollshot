@@ -2,6 +2,9 @@
 
 [Open the browser app](https://lionellmisquitta.github.io/Scrollshot/) or open index.html in desktop Chrome or Edge. Image processing stays on the device.
 
+![Scrollshot demo](scrollshot-demo.gif)
+
+
 ## Capture a page
 
 1. Start at the top and share the tab. Sharing a screen or window can include notifications, bookmarks and other private information.
